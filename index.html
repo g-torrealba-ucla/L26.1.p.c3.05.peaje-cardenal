@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peaje Cardenal</title>
+</head>
+
+<body>
+
+  <section id="body">
+    <h2>Peaje Cardenal</h2>
+    <button id="body_btNuevoVehiculo">Nuevo Vehiculo</button>
+    <hr>
+    <table>
+      <thead>
+        <tr>
+          <th>Placa</th>
+          <th>Tipo</th>
+          <th>Tarifa</th>
+        </tr>
+      </thead>
+      <tbody id="body_Vehiculos"></tbody>
+    </table>
+    <hr>
+    <div>
+      Cantidad de Vehiculos procesados: <span id="body_lblCntVehiculosProcesados">0</span>
+    </div>
+    <div>
+      Tipo de tarifa en el último vehículo: <span id="body_lblTipoTarifaUltimoVehiculo">0</span>
+    </div>
+    <div>
+      Placas con tipo mayor que el último vehículo: <span id="body_lblPlacasTipoMayorQueUltimo">0</span>
+    </div>
+  </section>
+
+  <section id="vehiculo" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+    <h5 id="vehiculo_lblVehiculo">Procesar Vehiculo</h5>
+    <div>
+      <label>Placa:
+        <input type="text" id="vehiculo_inPlaca" placeholder="Placa del Vehiculo">
+      </label>
+    </div>
+    <div>
+      <label>Tipo:
+        <select id="vehiculo_inTipo">
+          <option value="1">Particulares</option>
+          <option value="2">Transporte</option>
+          <option value="3">Carga</option>
+        </select>
+      </label>
+    </div>
+    <br>
+    <button id="vehiculo_btCancelar">Cancelar</button>
+    <button id="vehiculo_btAceptar">Aceptar</button>
+  </section>
+
+  <script type="module">
+    import Cl_cPeaje from "./dist/controllers/Cl_cPeaje.js";
+    import Cl_cVehiculo from "./dist/controllers/Cl_cVehiculo.js";
+
+    // Importamos SOLO las vistas planas
+    import Cl_vPeaje from "./dist/views/Cl_vPeaje.js";
+    import Cl_vVehiculo from "./dist/views/Cl_vVehiculo.js";
+
+    // 1. Instanciamos las vistas
+    const vistaPeaje = new Cl_vPeaje();
+    const vistaVehiculo = new Cl_vVehiculo();
+
+    // 2. Inyectamos las vistas en los controladores (Â¡La magia ocurre aquÃ­!)
+    const controladorVehiculo = new Cl_cVehiculo(vistaVehiculo);
+    new Cl_cPeaje(vistaPeaje, controladorVehiculo);
+  </script>
+</body>
+
+</html>
